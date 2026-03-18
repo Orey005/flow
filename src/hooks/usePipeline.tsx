@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useCallback, type ReactNode } from 'react';
-import type { SourceImage, OptimizationConfig, NamingConfig, ImageVariant, OutputFormat } from '@/lib/types';
+import type { SourceImage, OptimizationConfig, NamingConfig, ImageVariant, OutputFormat, DimensionsConfig, CompressionConfig } from '@/lib/types';
 import { DEFAULT_QUALITY, DEFAULT_SIZES, DEFAULT_SRCSET_WIDTHS } from '@/lib/constants';
 
 export type PipelineStage = 'import' | 'optimize' | 'ship';
@@ -19,6 +19,8 @@ interface PipelineContextValue extends PipelineState {
   updateNaming: (naming: NamingConfig) => void;
   updateVariants: (variants: ImageVariant[]) => void;
   updateFormats: (formats: OutputFormat[]) => void;
+  updateDimensions: (dimensions: DimensionsConfig) => void;
+  updateCompression: (compression: CompressionConfig) => void;
   setCurrentSetId: (id: string | null) => void;
   setCurrentStage: (stage: PipelineStage) => void;
   reset: () => void;
@@ -91,6 +93,20 @@ export function PipelineProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
+  const updateDimensions = useCallback((dimensions: DimensionsConfig) => {
+    setState(prev => ({
+      ...prev,
+      optimizationConfig: { ...prev.optimizationConfig, dimensions },
+    }));
+  }, []);
+
+  const updateCompression = useCallback((compression: CompressionConfig) => {
+    setState(prev => ({
+      ...prev,
+      optimizationConfig: { ...prev.optimizationConfig, compression },
+    }));
+  }, []);
+
   const setCurrentSetId = useCallback((id: string | null) => {
     setState(prev => ({ ...prev, currentSetId: id }));
   }, []);
@@ -117,6 +133,8 @@ export function PipelineProvider({ children }: { children: ReactNode }) {
         updateNaming,
         updateVariants,
         updateFormats,
+        updateDimensions,
+        updateCompression,
         setCurrentSetId,
         setCurrentStage,
         reset,

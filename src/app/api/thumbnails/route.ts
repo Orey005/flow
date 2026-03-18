@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
       .jpeg({ quality: 70 })
       .toBuffer();
 
-    return new NextResponse(buffer, {
+    return new NextResponse(new Uint8Array(buffer), {
       headers: {
         'Content-Type': 'image/jpeg',
         'Cache-Control': 'private, max-age=3600',

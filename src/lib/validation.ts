@@ -21,3 +21,20 @@ export function validateFolderPath(path: string): { valid: boolean; message?: st
   if (!path.trim()) return { valid: false, message: 'Folder path is required' };
   return { valid: true };
 }
+
+export function validateOptimizationConfig(config: {
+  naming: { productName: string };
+  formats: string[];
+  dimensions: { targetSizes: number[] };
+}): { valid: boolean; message?: string } {
+  if (!config.naming.productName.trim()) {
+    return { valid: false, message: 'Product name is required' };
+  }
+  if (config.formats.length === 0) {
+    return { valid: false, message: 'Select at least one output format' };
+  }
+  if (config.dimensions.targetSizes.length === 0) {
+    return { valid: false, message: 'Select at least one target size' };
+  }
+  return { valid: true };
+}
